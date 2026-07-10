@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UIUX 設計師：面試問題指南</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #f4f4f7;
+  --bg2:     #ffffff;
+  --bg3:     #ededf2;
+  --bg4:     #e0e0e8;
+  --border:  rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.16);
+  --text1:   #111118;
+  --text2:   #5a5a72;
+  --text3:   #9898b0;
+  --accent:  #2f6ef5;
+  --accent-l:#1a52c8;
+  --green:   #0e9e7a;
+  --grad:    linear-gradient(135deg,#2f6ef5,#4d88ff);
+  --nav-w:   212px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text1);line-height:1.7;font-size:22px;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:2px;}
+
+/* ── NAV ── */
+nav{position:fixed;left:0;top:0;bottom:0;width:var(--nav-w);background:var(--bg2);border-right:1px solid var(--border);padding:28px 0;display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
+.nav-logo{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:14px;}
+.nav-logo .logo-main{font-size:13px;font-weight:500;color:var(--text1);}
+.nav-logo .logo-sub{font-size:10px;color:var(--text3);margin-top:3px;font-family:'DM Mono',monospace;}
+.nav-section-label{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;padding:14px 20px 6px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;color:var(--text3);font-size:12px;transition:all .2s;border-left:2px solid transparent;text-decoration:none;}
+.nav-item:hover{color:var(--text2);background:var(--bg3);}
+.nav-item.active{color:var(--accent);border-left-color:var(--accent);background:rgba(47,110,245,.07);}
+.nav-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);width:20px;flex-shrink:0;}
+.nav-item.active .nav-num{color:var(--accent);}
+.nav-time{margin-left:auto;font-family:'DM Mono',monospace;font-size:9.5px;color:var(--text3);flex-shrink:0;}
+.nav-item.active .nav-time{color:var(--accent);}
+.nav-footer{margin-top:auto;padding:16px 20px 0;border-top:1px solid var(--border);font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;}
+
+/* ── MAIN ── */
+main{margin-left:var(--nav-w);}
+section{min-height:100vh;padding:72px 64px 96px;border-bottom:1px solid var(--border);position:relative;}
+
+/* ── COVER ── */
+#cover{display:flex;flex-direction:column;justify-content:center;}
+.cover-eyebrow{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;}
+.cover-title{font-size:clamp(40px,5.5vw,64px);font-weight:300;color:var(--text1);line-height:1.15;letter-spacing:-1px;margin-bottom:14px;}
+.cover-title strong{font-weight:500;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.cover-sub{font-size:23px;color:var(--text2);font-weight:300;max-width:640px;line-height:1.65;margin-bottom:52px;}
+.cover-meta{display:flex;gap:36px;flex-wrap:wrap;}
+.cmi{display:flex;flex-direction:column;gap:4px;}
+.cmi-label{font-size:13px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;font-family:'DM Mono',monospace;}
+.cmi-value{font-size:18px;color:var(--text2);}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 70% 70% at 80% 50%,transparent 30%,black 100%);pointer-events:none;}
+.cover-glow{position:absolute;width:560px;height:560px;background:radial-gradient(ellipse,rgba(47,110,245,.10) 0%,transparent 70%);right:-60px;top:50%;transform:translateY(-50%);pointer-events:none;}
+
+/* ── STICKY HEADER ── */
+.sticky-header{position:sticky;top:0;background:rgba(244,244,247,.95);backdrop-filter:blur(14px);padding:11px 0;margin-bottom:40px;z-index:10;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.sh-num{font-family:'DM Mono',monospace;font-size:13px;color:var(--accent);background:rgba(47,110,245,.1);padding:3px 8px;border-radius:4px;}
+.sh-name{font-size:17px;font-weight:500;color:var(--text2);}
+.sh-time{margin-left:auto;font-family:'DM Mono',monospace;font-size:13px;color:var(--text3);background:var(--bg3);padding:3px 10px;border-radius:99px;}
+
+.s-title{font-size:clamp(30px,4vw,44px);font-weight:300;color:var(--text1);letter-spacing:-.7px;line-height:1.2;margin-bottom:14px;}
+.s-title strong{font-weight:500;}
+.s-desc{font-size:19px;color:var(--text2);max-width:760px;margin-bottom:36px;}
+
+/* ── MECHANISM / INFO CARDS ── */
+.consensus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:13px;margin-bottom:8px;}
+.c-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px 26px;transition:border-color .2s,transform .2s;}
+.c-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.c-head{display:flex;align-items:center;gap:11px;margin-bottom:11px;}
+.c-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;background:rgba(47,110,245,.12);color:var(--accent);flex-shrink:0;}
+.c-title{font-size:22px;font-weight:500;color:var(--text1);}
+.c-body{font-size:18px;color:var(--text2);line-height:1.65;}
+.c-body strong{color:var(--text1);font-weight:500;}
+.c-tag{display:inline-block;margin-top:11px;font-size:13px;font-family:'DM Mono',monospace;color:var(--text2);background:rgba(0,0,0,.05);padding:3px 9px;border-radius:4px;}
+
+/* ── TIMELINE TABLE ── */
+.model-table-wrap{overflow-x:auto;margin-bottom:36px;}
+table.mt{width:100%;border-collapse:collapse;font-size:18px;}
+.mt th{text-align:left;font-size:15px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:1.1px;padding:11px 16px;background:var(--bg2);border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;}
+.mt td{padding:14px 16px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle;}
+.mt tr:last-child td{border-bottom:none;}
+.mt td:first-child{font-family:'DM Mono',monospace;font-size:17px;color:var(--text1);font-weight:500;white-space:nowrap;}
+.mt tr.hl td{color:var(--accent);}
+
+/* ── FLOW STEPS ── */
+.flow-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;}
+.flow-step{flex:1 1 150px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;position:relative;}
+.flow-step .fs-num{font-family:'DM Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:8px;display:block;}
+.flow-step .fs-body{font-size:17px;color:var(--text2);line-height:1.5;}
+.flow-arrow{display:flex;align-items:center;color:var(--text3);font-size:18px;padding:0 2px;}
+
+/* ── TRAIT CARDS ── */
+.trait-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px;margin-bottom:8px;}
+.trait-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:22px 24px;}
+.trait-title{font-size:20px;font-weight:500;color:var(--text1);margin-bottom:8px;}
+.trait-body{font-size:17px;color:var(--text2);line-height:1.6;}
+
+/* ── PRIORITY BADGES ── */
+.pri{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-family:'DM Mono',monospace;font-weight:500;padding:2px 10px;border-radius:99px;white-space:nowrap;}
+.pri-1{color:var(--accent);background:rgba(47,110,245,.12);}
+.pri-2{color:var(--green);background:rgba(14,158,122,.12);}
+.pri-3{color:var(--text3);background:rgba(0,0,0,.05);}
+
+/* ── QUESTION CARDS ── */
+.q-group-label{font-size:15px;font-family:'DM Mono',monospace;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin:34px 0 14px;}
+.q-group-label:first-of-type{margin-top:0;}
+.q-list{display:flex;flex-direction:column;gap:10px;margin-bottom:8px;}
+.q-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 22px;display:flex;align-items:flex-start;gap:16px;transition:border-color .2s;}
+.q-card:hover{border-color:var(--border2);}
+.q-num{font-family:'DM Mono',monospace;font-size:16px;color:var(--text3);flex-shrink:0;width:28px;padding-top:1px;}
+.q-text{font-size:18.5px;color:var(--text1);line-height:1.55;flex:1;}
+.q-note{font-size:15px;color:var(--text3);margin-top:4px;}
+.q-pri{flex-shrink:0;margin-top:1px;}
+
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:30px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--text2);}
+
+.foot-note{margin-top:60px;text-align:center;font-size:10px;font-family:'DM Mono',monospace;color:var(--text3);}
+
+@media(max-width:900px){
+  nav{display:none;}
+  main{margin-left:0;}
+  section{padding:48px 24px 72px;}
+  .flow-row{flex-direction:column;}
+  .flow-arrow{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-main">UIUX 設計師</div>
+    <div class="logo-sub">面試問題指南</div>
+  </div>
+  <a class="nav-item active" href="#cover" onclick="setActive(this)"><span class="nav-num">00</span>文件說明</a>
+  <a class="nav-item" href="#s0" onclick="setActive(this)"><span class="nav-num">01</span>流程安排</a>
+
+  <div class="nav-section-label">面談環節</div>
+  <a class="nav-item" href="#s1" onclick="setActive(this)"><span class="nav-num">02</span>開場<span class="nav-time">0–5</span></a>
+  <a class="nav-item" href="#s2" onclick="setActive(this)"><span class="nav-num">03</span>自我介紹&作品集<span class="nav-time">5–30</span></a>
+  <a class="nav-item" href="#s3" onclick="setActive(this)"><span class="nav-num">04</span>通用題<span class="nav-time">30–40</span></a>
+  <a class="nav-item" href="#s4" onclick="setActive(this)"><span class="nav-num">05</span>專業題<span class="nav-time">40–50</span></a>
+  <a class="nav-item" href="#s5" onclick="setActive(this)"><span class="nav-num">06</span>公司/職務介紹<span class="nav-time">50–55</span></a>
+  <a class="nav-item" href="#s6" onclick="setActive(this)"><span class="nav-num">07</span>人選提問<span class="nav-time">55–60</span></a>
+
+  <div class="nav-footer">中階 UIUX 設計師<br>面試題庫 · 60 min</div>
+</nav>
+
+<main>
+
+<!-- ── 00 COVER ── -->
+<section id="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-eyebrow">中階 UIUX 設計師 · 面試指南</div>
+  <div class="cover-title">面試問題<br><strong>完整指南</strong></div>
+  <div class="cover-sub">左側導覽已對應實際面談環節順序，從開場到人選提問，依序點擊即可切換到當下該環節要用的內容與提問清單。</div>
+  <div class="cover-meta">
+    <div class="cmi"><span class="cmi-label">適用職級</span><span class="cmi-value">中階 UIUX 設計師</span></div>
+    <div class="cmi"><span class="cmi-label">面試時長</span><span class="cmi-value">60 分鐘</span></div>
+    <div class="cmi"><span class="cmi-label">更新日期</span><span class="cmi-value">2026 / 07 / 09</span></div>
+  </div>
+</section>
+
+<!-- ── 01 流程安排（總覽） ── -->
+<section id="s0">
+  <div class="sticky-header">
+    <span class="sh-num">01</span><span class="sh-name">流程安排</span>
+  </div>
+  <div class="s-title">面試<strong>總覽</strong></div>
+  <div class="s-desc">完整 60 分鐘的環節拆解，以及貫穿全場的評核參考。各環節詳細內容請由左側導覽切換至對應分頁。</div>
+
+  <div class="q-group-label">時間安排</div>
+  <div class="model-table-wrap">
+    <table class="mt">
+      <thead>
+        <tr><th>時間</th><th>環節</th><th>內容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0–5 min</td><td>開場</td><td>說明面試流程、評估重點（UIUX 並重）</td></tr>
+        <tr><td>5–30 min</td><td>自我介紹 & 作品集介紹</td><td>候選人簡短自我介紹後分享作品集，面試官即時提問追問</td></tr>
+        <tr><td>30–40 min</td><td>通用題</td><td>依優先順序挑選提問</td></tr>
+        <tr><td>40–50 min</td><td>專業題</td><td>依優先順序挑選提問</td></tr>
+        <tr><td>50–55 min</td><td>公司/職務介紹</td><td>公司產品、UIUX 工作流程、節奏與加班說明</td></tr>
+        <tr><td>55–60 min</td><td>人選提問</td><td>開放候選人發問</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="q-group-label">理想人選特質（貫穿全場，內部評估參考）</div>
+  <div class="trait-grid">
+    <div class="trait-card"><div class="trait-title">責任感</div><div class="trait-body">對專案結果負責，不輕易甩鍋或找藉口。</div></div>
+    <div class="trait-card"><div class="trait-title">思考靈活</div><div class="trait-body">面對限制或衝突時能找到變通方案，非硬套流程。</div></div>
+    <div class="trait-card"><div class="trait-title">好奇心</div><div class="trait-body">對新工具、新方法（如 AI）、新產品保持探索意願。</div></div>
+    <div class="trait-card"><div class="trait-title">溝通能力</div><div class="trait-body">能清楚表達設計理念，也能傾聽並回應不同意見。</div></div>
+  </div>
+</section>
+
+<!-- ── 02 開場 ── -->
+<section id="s1">
+  <div class="sticky-header">
+    <span class="sh-num">02</span><span class="sh-name">開場</span><span class="sh-time">0–5 min</span>
+  </div>
+  <div class="s-title">開場<strong>說明</strong></div>
+  <div class="s-desc">面試官口頭向候選人說明本次面試的評估重點與流程，讓對方清楚接下來會經歷什麼。</div>
+
+  <div class="consensus-grid">
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">◎</span><span class="c-title">評估重點聲明</span></div>
+      <div class="c-body">本次面試將<strong>同時評估候選人的 UX 流程設計能力與 UI 視覺呈現能力</strong>，兩者並重，不特別偏重某一方。候選人在作品集介紹時可完整說明設計思路，也可呈現視覺細節。</div>
+    </div>
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">→</span><span class="c-title">流程簡述</span></div>
+      <div class="c-body">簡短告知候選人：接下來 30 分鐘會請他介紹作品集並隨時提問，之後 30 分鐘進入 QA（通用題、專業題），最後說明公司與職務，並留時間讓他提問。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 03 自我介紹 & 作品集介紹 ── -->
+<section id="s2">
+  <div class="sticky-header">
+    <span class="sh-num">03</span><span class="sh-name">自我介紹 & 作品集介紹</span><span class="sh-time">5–30 min</span>
+  </div>
+  <div class="s-title">自我介紹 & 作品集<strong>介紹與提問</strong></div>
+  <div class="s-desc">候選人先簡短自我介紹，再主導分享作品集，面試官即時追問設計思路與細節。</div>
+
+  <div class="consensus-grid">
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">1</span><span class="c-title">自我介紹（簡短）</span></div>
+      <div class="c-body">請候選人用 1–2 分鐘簡短自我介紹，掌握基本背景與經歷輪廓即可，不需深入，重點留給作品集。</div>
+    </div>
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">2</span><span class="c-title">觀察重點</span></div>
+      <div class="c-body">依開場聲明，同時留意 UX 流程思考（如何定義問題、怎麼決策）與 UI 執行細節（視覺完成度、系統性），兩者並重。</div>
+    </div>
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">3</span><span class="c-title">延伸追問（可用）</span></div>
+      <div class="c-body">「這個專案如果重新設計一次，你會做什麼不同的選擇？」<br>「這個專案中最困難的取捨是什麼？」</div>
+      <span class="c-tag">用於避免與 QA 通用題重複發問</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 04 通用題 ── -->
+<section id="s3">
+  <div class="sticky-header">
+    <span class="sh-num">04</span><span class="sh-name">通用題</span><span class="sh-time">30–40 min</span>
+  </div>
+  <div class="s-title">通用題<strong>提問清單</strong></div>
+  <div class="s-desc">依「動機 → 自我 → 抗壓/經驗 → 態度 → 未來 → 現實面」排序，共 8 題（已整合 2 組重疊題目），優先確保問到 P1，時間允許再補問 P2 / P3。</div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="pri pri-1">P1</span> 必問</div>
+    <div class="legend-item"><span class="pri pri-2">P2</span> 時間允許則問</div>
+    <div class="legend-item"><span class="pri pri-3">P3</span> 備用 / 可略</div>
+  </div>
+
+  <div class="q-group-label">動機類</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">01</span><div class="q-text">請問離開上一份工作的原因是什麼？<div class="q-note">若前段作品集介紹已提及可簡短確認即可</div></div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">02</span><div class="q-text">對這份職務的瞭解是什麼？投遞這份職務的原因？</div><span class="q-pri pri pri-2">P2</span></div>
+  </div>
+
+  <div class="q-group-label">自我認知類</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">03</span><div class="q-text">描述一下自己的個性，並請舉一個實際案例說明你的優點如何幫助到專案？</div><span class="q-pri pri pri-1">P1</span></div>
+  </div>
+
+  <div class="q-group-label">行為經驗類</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">04</span><div class="q-text">請分享一次你在工作上遇到棘手挑戰的經驗——當時卡在哪裡？你是怎麼一步步找到解法的？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">05</span><div class="q-text">分享一次你的設計想法被主管、團隊或其他角色否定或打回的經驗，你當下的反應和後續怎麼調整？<div class="q-note">整合原「主管分歧」與「設計被否定」兩題</div></div><span class="q-pri pri pri-2">P2</span></div>
+  </div>
+
+  <div class="q-group-label">工作態度類</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">06</span><div class="q-text">對加班的看法？週末緊急工作訊息的看法？</div><span class="q-pri pri pri-2">P2</span></div>
+  </div>
+
+  <div class="q-group-label">未來規劃類</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">07</span><div class="q-text">如果您錄取了，會如何訂定個人發展目標？</div><span class="q-pri pri pri-3">P3</span></div>
+  </div>
+
+  <div class="q-group-label">現實面 / 穩定度類</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">08</span><div class="q-text">過去幾份工作的平均任期大概是多久？這次求職主要考慮的因素是什麼？目前是否還有其他面試在進行、期待的到職時間大概是？<div class="q-note">整合原「任期/求職考量」與「其他面試進度/到職時間」兩題，適合放在最後，讓節奏自然收回行政確認</div></div><span class="q-pri pri pri-1">P1</span></div>
+  </div>
+</section>
+
+<!-- ── 05 專業題 ── -->
+<section id="s4">
+  <div class="sticky-header">
+    <span class="sh-num">05</span><span class="sh-name">專業題</span><span class="sh-time">40–50 min</span>
+  </div>
+  <div class="s-title">專業題<strong>提問清單</strong></div>
+  <div class="s-desc">10 分鐘內完成。5 題 P1 涵蓋五大核心維度各一題，建議優先確保問到；P2 / P3 視剩餘時間彈性補問。</div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="pri pri-1">P1</span> 必問</div>
+    <div class="legend-item"><span class="pri pri-2">P2</span> 時間允許則問</div>
+    <div class="legend-item"><span class="pri pri-3">P3</span> 備用 / 可略（或留給後續作業考驗）</div>
+  </div>
+
+  <div class="q-group-label">設計流程與思考</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">01</span><div class="q-text">請描述你的設計流程（從接到需求到交付設計稿）大概是怎麼樣的？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">02</span><div class="q-text">沒有時間或資源做完整使用者研究時，你會怎麼做？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">03</span><div class="q-text">你如何將使用者研究的洞察轉化為設計決策？</div><span class="q-pri pri pri-3">P3</span></div>
+    <div class="q-card"><span class="q-num">04</span><div class="q-text">描述一次你透過數據或使用者回饋，推翻自己原本設計方向的經驗？</div><span class="q-pri pri pri-2">P2</span></div>
+  </div>
+
+  <div class="q-group-label">UI / UX 專業能力</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">05</span><div class="q-text">你如何建立與維護 Design System / 元件庫？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">06</span><div class="q-text">你如何確保設計符合無障礙（Accessibility）規範？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">07</span><div class="q-text">你如何進行資訊架構（IA）規劃？有沒有實際案例？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">08</span><div class="q-text">你如何評估一個設計是否成功？會關注哪些指標？</div><span class="q-pri pri pri-3">P3</span></div>
+  </div>
+
+  <div class="q-group-label">跨部門協作</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">09</span><div class="q-text">你如何與 PM、工程師溝通設計規格與交付物？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">10</span><div class="q-text">工程實作與設計稿有落差時，你如何處理？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">11</span><div class="q-text">描述一次設計被工程師以「技術限制」為理由打回的經驗，你如何應對？</div><span class="q-pri pri pri-3">P3</span></div>
+    <div class="q-card"><span class="q-num">12</span><div class="q-text">開發過程中如果 RD 不願意配合實作某個設計，你會怎麼處理？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">13</span><div class="q-text">你如何在有限時程下，與團隊溝通並排定設計優先順序？</div><span class="q-pri pri pri-3">P3</span></div>
+  </div>
+
+  <div class="q-group-label">產品思維 / 商業敏感度</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">14</span><div class="q-text">面對「使用者要什麼」與「老闆 / 客戶要什麼」不一致時，你怎麼處理？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">15</span><div class="q-text">如果只有很少的開發資源，你會怎麼決定哪些設計要優先做？</div><span class="q-pri pri pri-2">P2</span></div>
+  </div>
+
+  <div class="q-group-label">AI 應用</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">16</span><div class="q-text">你是否有使用 AI 工具輔助自己的設計工作流程？具體怎麼用？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">17</span><div class="q-text">你認為未來 AI 會如何影響商務 / 產品的工作情境？對 UIUX 這個職位又會帶來什麼樣的影響？</div><span class="q-pri pri pri-2">P2</span></div>
+  </div>
+
+  <div class="q-group-label">實戰情境題</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">18</span><div class="q-text">請針對一個你熟悉的 App / 網站，指出你認為體驗設計上的三個問題並提出改善建議。<div class="q-note">耗時較長，時間不足時可留給後續作業考驗（作業形式的一部分）</div></div><span class="q-pri pri pri-3">P3</span></div>
+  </div>
+</section>
+
+<!-- ── 06 公司/職務介紹 ── -->
+<section id="s5">
+  <div class="sticky-header">
+    <span class="sh-num">06</span><span class="sh-name">公司 / 職務介紹</span><span class="sh-time">50–55 min</span>
+  </div>
+  <div class="s-title">公司與職務<strong>介紹</strong></div>
+  <div class="s-desc">面試官向候選人說明公司產品、這個職務實際會經歷的工作流程，以及工作節奏與加班相關安排。</div>
+
+  <div class="consensus-grid" style="margin-bottom:36px;">
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">1</span><span class="c-title">公司產品介紹</span></div>
+      <div class="c-body">簡述公司產品內容、主要服務對象，建議依當次職缺所屬產品線調整說明重點。</div>
+    </div>
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">2</span><span class="c-title">工作節奏說明</span></div>
+      <div class="c-body">團隊節奏快，同時會有多個專案並行，必要時需要加班，但公司有提供加班費（建議明確告知加班費計算方式，避免後續認知落差）。</div>
+    </div>
+  </div>
+
+  <div class="q-group-label">UIUX 設計師工作流程（簡化版）</div>
+  <div class="flow-row">
+    <div class="flow-step"><span class="fs-num">01</span><span class="fs-body">需求釐清與資料收集</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="fs-num">02</span><span class="fs-body">使用者流程 / 資訊架構規劃</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="fs-num">03</span><span class="fs-body">Wireframe 草稿與內部討論</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="fs-num">04</span><span class="fs-body">高保真視覺設計（UI）</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="fs-num">05</span><span class="fs-body">易用性驗證（測試 / 內部檢視）</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="fs-num">06</span><span class="fs-body">交付設計稿並與工程端溝通確認</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><span class="fs-num">07</span><span class="fs-body">上線後追蹤與優化調整</span></div>
+  </div>
+  <div class="c-tag">此版本聚焦「設計師個人會經手的階段」，不涉及過多組織層級細節</div>
+</section>
+
+<!-- ── 07 人選提問 ── -->
+<section id="s6">
+  <div class="sticky-header">
+    <span class="sh-num">07</span><span class="sh-name">人選提問</span><span class="sh-time">55–60 min</span>
+  </div>
+  <div class="s-title">開放<strong>提問</strong></div>
+  <div class="s-desc">面談者有什麼問題想問？開放候選人針對職務、團隊、公司提出任何疑問。</div>
+
+  <div class="consensus-grid">
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">◎</span><span class="c-title">後續作業邀請（視情況）</span></div>
+      <div class="c-body">如果覺得候選人不錯，可詢問是否有意願接受作業（考驗 UIUX 實作能力，時間待定）。</div>
+    </div>
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">⏱</span><span class="c-title">結果回覆說明</span></div>
+      <div class="c-body">面試結果一般會在 14 天內回覆，候選人也可以主動來信詢問進度。</div>
+    </div>
+  </div>
+
+  <div class="foot-note">中階 UIUX 設計師 · 面試問題指南 · 2026.07.09 · 內部文件</div>
+</section>
+
+</main>
+
+<script>
+function setActive(el){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+}
+const sections=['cover','s0','s1','s2','s3','s4','s5','s6'];
+const navItems=document.querySelectorAll('.nav-item');
+window.addEventListener('scroll',()=>{
+  let cur='cover';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && window.scrollY>=el.offsetTop-150) cur=id;
+  });
+  navItems.forEach(n=>n.classList.toggle('active',n.getAttribute('href')==='#'+cur));
+});
+</script>
+</body>
+</html>
