@@ -91,12 +91,18 @@ table.mt{width:100%;border-collapse:collapse;font-size:18px;}
 .mt td:first-child{font-family:'DM Mono',monospace;font-size:17px;color:var(--text1);font-weight:500;white-space:nowrap;}
 .mt tr.hl td{color:var(--accent);}
 
-/* ── FLOW STEPS ── */
-.flow-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;}
-.flow-step{flex:1 1 150px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;position:relative;}
-.flow-step .fs-num{font-family:'DM Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:8px;display:block;}
-.flow-step .fs-body{font-size:17px;color:var(--text2);line-height:1.5;}
-.flow-arrow{display:flex;align-items:center;color:var(--text3);font-size:18px;padding:0 2px;}
+/* ── WORKFLOW VERTICAL TIMELINE (standalone page) ── */
+.wf-columns{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+.wf-timeline{display:flex;flex-direction:column;}
+.wf-item{display:flex;gap:22px;}
+.wf-rail{display:flex;flex-direction:column;align-items:center;width:40px;flex-shrink:0;}
+.wf-dot{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:14px;font-weight:500;flex-shrink:0;box-shadow:0 2px 8px rgba(47,110,245,.25);}
+.wf-line{flex:1;width:2px;background:var(--border2);margin:4px 0;min-height:24px;}
+.wf-item:last-child .wf-line{display:none;}
+.wf-content{flex:1;padding-bottom:30px;}
+.wf-title{font-size:22px;font-weight:500;color:var(--text1);margin-bottom:8px;}
+.wf-desc{font-size:17px;color:var(--text2);line-height:1.6;}
+.wf-phase-label{font-size:14px;font-family:'DM Mono',monospace;color:var(--accent);text-transform:uppercase;letter-spacing:1.3px;margin-bottom:4px;display:block;}
 
 /* ── TRAIT CARDS ── */
 .trait-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px;margin-bottom:8px;}
@@ -130,8 +136,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:18px;}
   nav{display:none;}
   main{margin-left:0;}
   section{padding:48px 24px 72px;}
-  .flow-row{flex-direction:column;}
-  .flow-arrow{display:none;}
+  .wf-columns{grid-template-columns:1fr;gap:0;}
 }
 </style>
 </head>
@@ -151,7 +156,8 @@ table.mt{width:100%;border-collapse:collapse;font-size:18px;}
   <a class="nav-item" href="#s3" onclick="setActive(this)"><span class="nav-num">04</span>通用題<span class="nav-time">30–40</span></a>
   <a class="nav-item" href="#s4" onclick="setActive(this)"><span class="nav-num">05</span>專業題<span class="nav-time">40–50</span></a>
   <a class="nav-item" href="#s5" onclick="setActive(this)"><span class="nav-num">06</span>公司/職務介紹<span class="nav-time">50–55</span></a>
-  <a class="nav-item" href="#s6" onclick="setActive(this)"><span class="nav-num">07</span>人選提問<span class="nav-time">55–60</span></a>
+  <a class="nav-item" href="#swf" onclick="setActive(this)"><span class="nav-num">07</span>UIUX 工作流程</a>
+  <a class="nav-item" href="#s6" onclick="setActive(this)"><span class="nav-num">08</span>人選提問<span class="nav-time">55–60</span></a>
 
   <div class="nav-footer">中階 UIUX 設計師<br>面試題庫 · 60 min</div>
 </nav>
@@ -248,6 +254,10 @@ table.mt{width:100%;border-collapse:collapse;font-size:18px;}
       <div class="c-body">「這個專案如果重新設計一次，你會做什麼不同的選擇？」<br>「這個專案中最困難的取捨是什麼？」</div>
       <span class="c-tag">用於避免與 QA 通用題重複發問</span>
     </div>
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">!</span><span class="c-title">補充提問（提醒）</span></div>
+      <div class="c-body">若候選人對專案<strong>負責範圍描述模糊</strong>（例如只說「參與了這個專案」卻不清楚具體做了什麼），需追問確認人選實際負責的內容是什麼，避免誤判其貢獻程度。</div>
+    </div>
   </div>
 </section>
 
@@ -257,7 +267,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:18px;}
     <span class="sh-num">04</span><span class="sh-name">通用題</span><span class="sh-time">30–40 min</span>
   </div>
   <div class="s-title">通用題<strong>提問清單</strong></div>
-  <div class="s-desc">依「動機 → 自我 → 抗壓/經驗 → 態度 → 未來 → 現實面」排序，共 8 題（已整合 2 組重疊題目），優先確保問到 P1，時間允許再補問 P2 / P3。</div>
+  <div class="s-desc">依「動機 → 自我 → 抗壓/經驗 → 未來 → 現實面」排序，共 8 題，優先確保問到 P1，時間允許再補問 P2 / P3。加班 / 緊急訊息看法已移至「公司/職務介紹」環節，改用開放式問法提問。</div>
 
   <div class="legend">
     <div class="legend-item"><span class="pri pri-1">P1</span> 必問</div>
@@ -274,17 +284,13 @@ table.mt{width:100%;border-collapse:collapse;font-size:18px;}
   <div class="q-group-label">自我認知類</div>
   <div class="q-list">
     <div class="q-card"><span class="q-num">03</span><div class="q-text">描述一下自己的個性，並請舉一個實際案例說明你的優點如何幫助到專案？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">04</span><div class="q-text">在眾多優秀的應徵者中，您認為自己最獨特的關鍵特質是什麼？以及為什麼您是這個職位的最佳人選？<div class="q-note">新增題目，觀察候選人的自我定位與差異化論述能力</div></div><span class="q-pri pri pri-2">P2</span></div>
   </div>
 
   <div class="q-group-label">行為經驗類</div>
   <div class="q-list">
-    <div class="q-card"><span class="q-num">04</span><div class="q-text">請分享一次你在工作上遇到棘手挑戰的經驗——當時卡在哪裡？你是怎麼一步步找到解法的？</div><span class="q-pri pri pri-1">P1</span></div>
-    <div class="q-card"><span class="q-num">05</span><div class="q-text">分享一次你的設計想法被主管、團隊或其他角色否定或打回的經驗，你當下的反應和後續怎麼調整？<div class="q-note">整合原「主管分歧」與「設計被否定」兩題</div></div><span class="q-pri pri pri-2">P2</span></div>
-  </div>
-
-  <div class="q-group-label">工作態度類</div>
-  <div class="q-list">
-    <div class="q-card"><span class="q-num">06</span><div class="q-text">對加班的看法？週末緊急工作訊息的看法？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">05</span><div class="q-text">請分享一次你在工作上遇到棘手挑戰的經驗——當時卡在哪裡？你是怎麼一步步找到解法的？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">06</span><div class="q-text">分享一次你的設計想法被主管、團隊或其他角色否定或打回的經驗，你當下的反應和後續怎麼調整？<div class="q-note">整合原「主管分歧」與「設計被否定」兩題</div></div><span class="q-pri pri pri-2">P2</span></div>
   </div>
 
   <div class="q-group-label">未來規劃類</div>
@@ -304,7 +310,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:18px;}
     <span class="sh-num">05</span><span class="sh-name">專業題</span><span class="sh-time">40–50 min</span>
   </div>
   <div class="s-title">專業題<strong>提問清單</strong></div>
-  <div class="s-desc">10 分鐘內完成。5 題 P1 涵蓋五大核心維度各一題，建議優先確保問到；P2 / P3 視剩餘時間彈性補問。</div>
+  <div class="s-desc">10 分鐘內完成。5 題 P1 涵蓋核心維度，建議優先確保問到；P2 / P3 視剩餘時間彈性補問。<strong>本清單可與作品集介紹環節的提問交叉彈性搭配</strong>——若作品集介紹時已涵蓋某題的內容（例如已提過設計流程或工具使用），此處可跳過改問其他題目，不必逐題照問。</div>
 
   <div class="legend">
     <div class="legend-item"><span class="pri pri-1">P1</span> 必問</div>
@@ -312,46 +318,47 @@ table.mt{width:100%;border-collapse:collapse;font-size:18px;}
     <div class="legend-item"><span class="pri pri-3">P3</span> 備用 / 可略（或留給後續作業考驗）</div>
   </div>
 
-  <div class="q-group-label">設計流程與思考</div>
-  <div class="q-list">
-    <div class="q-card"><span class="q-num">01</span><div class="q-text">請描述你的設計流程（從接到需求到交付設計稿）大概是怎麼樣的？</div><span class="q-pri pri pri-1">P1</span></div>
-    <div class="q-card"><span class="q-num">02</span><div class="q-text">沒有時間或資源做完整使用者研究時，你會怎麼做？</div><span class="q-pri pri pri-2">P2</span></div>
-    <div class="q-card"><span class="q-num">03</span><div class="q-text">你如何將使用者研究的洞察轉化為設計決策？</div><span class="q-pri pri pri-3">P3</span></div>
-    <div class="q-card"><span class="q-num">04</span><div class="q-text">描述一次你透過數據或使用者回饋，推翻自己原本設計方向的經驗？</div><span class="q-pri pri pri-2">P2</span></div>
-  </div>
-
   <div class="q-group-label">UI / UX 專業能力</div>
   <div class="q-list">
-    <div class="q-card"><span class="q-num">05</span><div class="q-text">你如何建立與維護 Design System / 元件庫？</div><span class="q-pri pri pri-1">P1</span></div>
-    <div class="q-card"><span class="q-num">06</span><div class="q-text">你如何確保設計符合無障礙（Accessibility）規範？</div><span class="q-pri pri pri-2">P2</span></div>
-    <div class="q-card"><span class="q-num">07</span><div class="q-text">你如何進行資訊架構（IA）規劃？有沒有實際案例？</div><span class="q-pri pri pri-1">P1</span></div>
-    <div class="q-card"><span class="q-num">08</span><div class="q-text">你如何評估一個設計是否成功？會關注哪些指標？</div><span class="q-pri pri pri-3">P3</span></div>
+    <div class="q-card"><span class="q-num">01</span><div class="q-text">你如何建立與維護 Design System / 元件庫？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">02</span><div class="q-text">你如何確保設計符合無障礙（Accessibility）規範？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">03</span><div class="q-text">你如何進行資訊架構（IA）規劃？有沒有實際案例？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">04</span><div class="q-text">你如何評估一個設計是否成功？會關注哪些指標？</div><span class="q-pri pri pri-3">P3</span></div>
+    <div class="q-card"><span class="q-num">05</span><div class="q-text">Figma 使用經驗？（元件、Variants、Auto Layout、Variables、協作流程等）<div class="q-note">新增題目，可視作品集呈現方式彈性調整深度</div></div><span class="q-pri pri pri-2">P2</span></div>
+  </div>
+
+  <div class="q-group-label">設計流程與思考</div>
+  <div class="q-list">
+    <div class="q-card"><span class="q-num">06</span><div class="q-text">請描述你的設計流程（從接到需求到交付設計稿）大概是怎麼樣的？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">07</span><div class="q-text">沒有時間或資源做完整使用者研究時，你會怎麼做？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">08</span><div class="q-text">你如何將使用者研究的洞察轉化為設計決策？</div><span class="q-pri pri pri-3">P3</span></div>
+    <div class="q-card"><span class="q-num">09</span><div class="q-text">描述一次你透過數據或使用者回饋，推翻自己原本設計方向的經驗？</div><span class="q-pri pri pri-2">P2</span></div>
   </div>
 
   <div class="q-group-label">跨部門協作</div>
   <div class="q-list">
-    <div class="q-card"><span class="q-num">09</span><div class="q-text">你如何與 PM、工程師溝通設計規格與交付物？</div><span class="q-pri pri pri-1">P1</span></div>
-    <div class="q-card"><span class="q-num">10</span><div class="q-text">工程實作與設計稿有落差時，你如何處理？</div><span class="q-pri pri pri-2">P2</span></div>
-    <div class="q-card"><span class="q-num">11</span><div class="q-text">描述一次設計被工程師以「技術限制」為理由打回的經驗，你如何應對？</div><span class="q-pri pri pri-3">P3</span></div>
-    <div class="q-card"><span class="q-num">12</span><div class="q-text">開發過程中如果 RD 不願意配合實作某個設計，你會怎麼處理？</div><span class="q-pri pri pri-2">P2</span></div>
-    <div class="q-card"><span class="q-num">13</span><div class="q-text">你如何在有限時程下，與團隊溝通並排定設計優先順序？</div><span class="q-pri pri pri-3">P3</span></div>
+    <div class="q-card"><span class="q-num">10</span><div class="q-text">你如何與 PM、工程師溝通設計規格與交付物？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">11</span><div class="q-text">工程實作與設計稿有落差時，你如何處理？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">12</span><div class="q-text">描述一次設計被工程師以「技術限制」為理由打回的經驗，你如何應對？</div><span class="q-pri pri pri-3">P3</span></div>
+    <div class="q-card"><span class="q-num">13</span><div class="q-text">開發過程中如果 RD 不願意配合實作某個設計，你會怎麼處理？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">14</span><div class="q-text">你如何在有限時程下，與團隊溝通並排定設計優先順序？</div><span class="q-pri pri pri-3">P3</span></div>
   </div>
 
   <div class="q-group-label">產品思維 / 商業敏感度</div>
   <div class="q-list">
-    <div class="q-card"><span class="q-num">14</span><div class="q-text">面對「使用者要什麼」與「老闆 / 客戶要什麼」不一致時，你怎麼處理？</div><span class="q-pri pri pri-1">P1</span></div>
-    <div class="q-card"><span class="q-num">15</span><div class="q-text">如果只有很少的開發資源，你會怎麼決定哪些設計要優先做？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">15</span><div class="q-text">面對「使用者要什麼」與「老闆 / 客戶要什麼」不一致時，你怎麼處理？</div><span class="q-pri pri pri-1">P1</span></div>
+    <div class="q-card"><span class="q-num">16</span><div class="q-text">如果只有很少的開發資源，你會怎麼決定哪些設計要優先做？</div><span class="q-pri pri pri-2">P2</span></div>
   </div>
 
   <div class="q-group-label">AI 應用</div>
   <div class="q-list">
-    <div class="q-card"><span class="q-num">16</span><div class="q-text">你是否有使用 AI 工具輔助自己的設計工作流程？具體怎麼用？</div><span class="q-pri pri pri-2">P2</span></div>
-    <div class="q-card"><span class="q-num">17</span><div class="q-text">你認為未來 AI 會如何影響商務 / 產品的工作情境？對 UIUX 這個職位又會帶來什麼樣的影響？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">17</span><div class="q-text">你是否有使用 AI 工具輔助自己的設計工作流程？具體怎麼用？</div><span class="q-pri pri pri-2">P2</span></div>
+    <div class="q-card"><span class="q-num">18</span><div class="q-text">你認為未來 AI 會如何影響商務 / 產品的工作情境？對 UIUX 這個職位又會帶來什麼樣的影響？</div><span class="q-pri pri pri-2">P2</span></div>
   </div>
 
   <div class="q-group-label">實戰情境題</div>
   <div class="q-list">
-    <div class="q-card"><span class="q-num">18</span><div class="q-text">請針對一個你熟悉的 App / 網站，指出你認為體驗設計上的三個問題並提出改善建議。<div class="q-note">耗時較長，時間不足時可留給後續作業考驗（作業形式的一部分）</div></div><span class="q-pri pri pri-3">P3</span></div>
+    <div class="q-card"><span class="q-num">19</span><div class="q-text">請針對一個你熟悉的 App / 網站，指出你認為體驗設計上的三個問題並提出改善建議。<div class="q-note">耗時較長，時間不足時可留給後續作業考驗（作業形式的一部分）</div></div><span class="q-pri pri pri-3">P3</span></div>
   </div>
 </section>
 
@@ -372,39 +379,114 @@ table.mt{width:100%;border-collapse:collapse;font-size:18px;}
       <div class="c-head"><span class="c-badge">2</span><span class="c-title">工作節奏說明</span></div>
       <div class="c-body">團隊節奏快，同時會有多個專案並行，必要時需要加班，但公司有提供加班費（建議明確告知加班費計算方式，避免後續認知落差）。</div>
     </div>
+    <div class="c-card">
+      <div class="c-head"><span class="c-badge">?</span><span class="c-title">開放式提問（原通用題移入）</span></div>
+      <div class="c-body">說明完工作節奏後，可用開放式問法請候選人回應：「聽完這樣的節奏安排，你會怎麼看待加班或週末收到緊急工作訊息這件事？」<div class="q-note">原通用題「加班/緊急訊息看法」移至此處，改為說明後的開放式提問，情境更真實、也更貼近候選人實際會面對的狀況</div></div>
+    </div>
   </div>
 
-  <div class="q-group-label">UIUX 設計師工作流程（簡化版）</div>
-  <div class="flow-row">
-    <div class="flow-step"><span class="fs-num">01</span><span class="fs-body">需求釐清與資料收集</span></div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step"><span class="fs-num">02</span><span class="fs-body">使用者流程 / 資訊架構規劃</span></div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step"><span class="fs-num">03</span><span class="fs-body">Wireframe 草稿與內部討論</span></div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step"><span class="fs-num">04</span><span class="fs-body">高保真視覺設計（UI）</span></div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step"><span class="fs-num">05</span><span class="fs-body">易用性驗證（測試 / 內部檢視）</span></div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step"><span class="fs-num">06</span><span class="fs-body">交付設計稿並與工程端溝通確認</span></div>
-    <div class="flow-arrow">→</div>
-    <div class="flow-step"><span class="fs-num">07</span><span class="fs-body">上線後追蹤與優化調整</span></div>
-  </div>
-  <div class="c-tag">此版本聚焦「設計師個人會經手的階段」，不涉及過多組織層級細節</div>
+  <div class="c-tag">完整的 UIUX 設計師工作流程已獨立成一個頁籤，請切換至左側「07 UIUX 工作流程」查看</div>
 </section>
 
-<!-- ── 07 人選提問 ── -->
+<!-- ── 07 UIUX 工作流程 ── -->
+<section id="swf">
+  <div class="sticky-header">
+    <span class="sh-num">07</span><span class="sh-name">UIUX 工作流程</span>
+  </div>
+  <div class="s-title" style="margin-bottom:40px;">UIUX 設計師<strong>工作流程</strong></div>
+
+  <div class="wf-columns">
+
+    <div class="wf-timeline">
+
+      <div class="wf-item">
+        <div class="wf-rail"><div class="wf-dot">01</div><div class="wf-line"></div></div>
+        <div class="wf-content">
+          <span class="wf-phase-label">探索與規劃</span>
+          <div class="wf-title">需求釐清與資料收集</div>
+          <div class="wf-desc">與 SPM 對焦需求、功能發想 Workshop、BU 老闆提案</div>
+        </div>
+      </div>
+
+      <div class="wf-item">
+        <div class="wf-rail"><div class="wf-dot">02</div><div class="wf-line"></div></div>
+        <div class="wf-content">
+          <div class="wf-title">User Flow / IA 規劃 + Wireframe 討論</div>
+          <div class="wf-desc">規劃使用者流程與資訊架構，並同步進行 Wireframe 草稿討論</div>
+        </div>
+      </div>
+
+      <div class="wf-item">
+        <div class="wf-rail"><div class="wf-dot">03</div><div class="wf-line"></div></div>
+        <div class="wf-content">
+          <span class="wf-phase-label">設計與驗證</span>
+          <div class="wf-title">快速驗證</div>
+          <div class="wf-desc">Wireframe 階段，快速確認流程可用性</div>
+        </div>
+      </div>
+
+      <div class="wf-item">
+        <div class="wf-rail"><div class="wf-dot">04</div></div>
+        <div class="wf-content">
+          <div class="wf-title">第一次交付與工程端溝通確認</div>
+          <div class="wf-desc">確認流程、資訊架構、Wireframe 階段的技術可行性</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="wf-timeline">
+
+      <div class="wf-item">
+        <div class="wf-rail"><div class="wf-dot">05</div><div class="wf-line"></div></div>
+        <div class="wf-content">
+          <div class="wf-title">高保真視覺設計（UI）</div>
+          <div class="wf-desc">完成視覺細節、系統性設計，產出高保真稿</div>
+        </div>
+      </div>
+
+      <div class="wf-item">
+        <div class="wf-rail"><div class="wf-dot">06</div><div class="wf-line"></div></div>
+        <div class="wf-content">
+          <div class="wf-title">完整測試</div>
+          <div class="wf-desc">UI 完成後，內部檢視 / 完整測試</div>
+        </div>
+      </div>
+
+      <div class="wf-item">
+        <div class="wf-rail"><div class="wf-dot">07</div><div class="wf-line"></div></div>
+        <div class="wf-content">
+          <span class="wf-phase-label">交付與追蹤</span>
+          <div class="wf-title">交付設計稿</div>
+          <div class="wf-desc">與工程端進行設計還原與最終確認</div>
+        </div>
+      </div>
+
+      <div class="wf-item">
+        <div class="wf-rail"><div class="wf-dot">08</div></div>
+        <div class="wf-content">
+          <div class="wf-title">上線後追蹤與優化調整</div>
+          <div class="wf-desc">產品上線後持續觀察數據與回饋，進行迭代優化</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 08 人選提問 ── -->
 <section id="s6">
   <div class="sticky-header">
-    <span class="sh-num">07</span><span class="sh-name">人選提問</span><span class="sh-time">55–60 min</span>
+    <span class="sh-num">08</span><span class="sh-name">人選提問</span><span class="sh-time">55–60 min</span>
   </div>
   <div class="s-title">開放<strong>提問</strong></div>
   <div class="s-desc">面談者有什麼問題想問？開放候選人針對職務、團隊、公司提出任何疑問。</div>
 
   <div class="consensus-grid">
     <div class="c-card">
-      <div class="c-head"><span class="c-badge">◎</span><span class="c-title">後續作業邀請（視情況）</span></div>
-      <div class="c-body">如果覺得候選人不錯，可詢問是否有意願接受作業（考驗 UIUX 實作能力，時間待定）。</div>
+      <div class="c-head"><span class="c-badge">!</span><span class="c-title">作業邀請</span></div>
+      <div class="c-body">若候選人主動詢問後續面試流程，可回覆：我們會先評估是否安排二面，若進入下一階段，會提供一份作業請候選人協助測試，屆時候選人可自行評估是否要進行。<br><br>若候選人沒有主動詢問，面談現場<strong>不主動提及作業</strong>。若覺得候選人不錯，面談結束後改請 HR 發信詢問是否有意願接受作業（考驗 UIUX 實作能力，時間為 7 天，含 5 個工作日）。</div>
     </div>
     <div class="c-card">
       <div class="c-head"><span class="c-badge">⏱</span><span class="c-title">結果回覆說明</span></div>
@@ -422,7 +504,7 @@ function setActive(el){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   el.classList.add('active');
 }
-const sections=['cover','s0','s1','s2','s3','s4','s5','s6'];
+const sections=['cover','s0','s1','s2','s3','s4','s5','swf','s6'];
 const navItems=document.querySelectorAll('.nav-item');
 window.addEventListener('scroll',()=>{
   let cur='cover';
